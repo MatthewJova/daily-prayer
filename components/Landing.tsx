@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 
+import DailyQuote from "@/components/DailyQuote";
 import DonateModal from "@/components/DonateModal";
 import {
   ArrowIcon,
@@ -86,12 +87,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
 
           <article className="relative overflow-hidden rounded-3xl border border-white/80 bg-[#f3effb] p-7 sm:p-8">
             <QuoteIcon className="absolute right-6 top-6 h-12 w-12 text-lilac/20" />
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-lilac">
-              Kata penguat hari ini
-            </div>
-            <p className="relative mt-5 text-lg leading-relaxed sm:text-xl">
-              “{quote}”
-            </p>
+            <DailyQuote fallback={quote} />
             <p className="mt-6 text-xs text-muted">
               Ambil yang kamu butuhkan hari ini.
             </p>

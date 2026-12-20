@@ -11,3 +11,4 @@ public/workbox-*.js
 public/workbox-*.js.map
 public/swe-worker-*.js
 .DS_Store
+scripts/Code.gs

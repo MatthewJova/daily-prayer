@@ -1,4 +1,4 @@
-import type { Prayer, PrayerInput } from "@/lib/types";
+import type { DailyQuote, Prayer, PrayerInput } from "@/lib/types";
 
 function endpoint(): string {
   return process.env.APPS_SCRIPT_URL?.trim() ?? "";
@@ -48,6 +48,40 @@ export async function fetchRandomPrayer(exclude: string): Promise<Prayer | null>
   if (data.error) throw new Error(data.error);
 
   return parsePrayer(data.prayer);
+}
+
+export async function fetchDailyQuote(date: string): Promise<DailyQuote | null> {
+  const url = endpoint();
+  if (!url) return null;
+
+  const target = new URL(url);
+  target.searchParams.set("kind", "quote");
+  target.searchParams.set("date", date);
+
+  const response = await fetch(target, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Kata penguat belum bisa dibaca (${response.status})`);
+  }
+
+  const data = (await response.json()) as {
+    quote?: unknown;
+    error?: string;
+  };
+  if (data.error) throw new Error(data.error);
+
+  if (!data.quote || typeof data.quote !== "object") return null;
+
+  const item = data.quote as Record<string, unknown>;
+  const text = typeof item.text === "string" ? item.text.trim() : "";
+  if (!text) return null;
+
+  return {
+    text,
+    topic:
+      typeof item.topic === "string" && item.topic.trim()
+        ? item.topic.trim()
+        : "daily",
+  };
 }
 
 export async function submitPrayer(input: PrayerInput): Promise<void> {

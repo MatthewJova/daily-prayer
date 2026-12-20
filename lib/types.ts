@@ -16,3 +16,8 @@ export type PrayerInput = {
   prayer: string;
   isAnonymous: boolean;
 };
+
+export type DailyQuote = {
+  text: string;
+  topic: string;
+};
