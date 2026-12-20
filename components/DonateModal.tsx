@@ -1,0 +1,85 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import { CheckIcon, HeartIcon } from "@/components/Icons";
+import Modal from "@/components/Modal";
+
+type DonateModalProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+const ACCOUNT_NUMBER = "0092178780";
+
+export default function DonateModal({ open, onClose }: DonateModalProps) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(ACCOUNT_NUMBER);
+      setCopied(true);
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <Modal open={open} onClose={onClose} title="Help us to keep help others">
+      <div className="px-1 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
+          <HeartIcon className="h-7 w-7" />
+        </span>
+        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-rose">
+          Help us to keep help others
+        </p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Feel free to donate.
+        </h2>
+        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
+          Tempat ini sengaja dibuat gratis dan tanpa login. Jika doa di sini
+          pernah menguatkanmu, bantuanmu menjaga pintunya tetap terbuka untuk
+          orang lain.
+        </p>
+
+        <div className="mt-6 rounded-2xl border border-white/80 bg-white p-6 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+            Rekening donasi
+          </p>
+          <p className="mt-3 font-mono text-2xl font-semibold tracking-[0.12em] text-ink sm:text-3xl">
+            BCA · {ACCOUNT_NUMBER}
+          </p>
+          <button
+            type="button"
+            onClick={() => void copy()}
+            className="btn-ghost mt-5 px-6 py-3 text-sm"
+          >
+            {copied ? (
+              <>
+                <CheckIcon className="h-4 w-4 text-rose" />
+                <span role="status">Nomor tersalin</span>
+              </>
+            ) : (
+              "Salin nomor rekening"
+            )}
+          </button>
+        </div>
+
+        <p className="mt-4 text-xs leading-relaxed text-muted">
+          Transfer melalui bank atau dompet digital apa pun ke rekening BCA di
+          atas. Terima kasih, apa pun bentuk bantuanmu.
+        </p>
+      </div>
+    </Modal>
+  );
+}

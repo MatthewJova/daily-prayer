@@ -1,0 +1,18 @@
+export const quotes: readonly string[] = [
+  "Kadang doa yang paling jujur hanyalah: “Tuhan, saya masih di sini.”",
+  "Kamu tidak perlu kuat hari ini. Cukup izinkan Dia kuat untukmu.",
+  "Satu doa kecil mampu menopang hari yang berat.",
+  "Pelan-pelan juga dikasih. Kamu tidak terlambat.",
+  "Iman bukan berarti tidak pernah takut, tapi tidak takut sendirian.",
+  "Sebelum kamu mengangkat bebanmu, ada tangan yang lebih dulu mengangkatmu.",
+  "Hari yang sunyi pun masih dijaga.",
+  "Berdoa bukan saat kamu sudah sanggup, tapi saat kamu mulai lagi.",
+  "Kasih yang kamu berikan hari ini mungkin jadi kekuatan orang lain besok.",
+  "Napas yang pelan pun tetap adalah doa.",
+  "Kamu tidak harus punya kata-kata indah untuk datang kepada-Nya.",
+  "Luka yang disembuhkan perlahan tetap disembuhkan.",
+  "Mendoakan orang lain sering kali menguatkan hati kita sendiri.",
+  "Masih ada hari baik di depan, meski hari ini tidak baik.",
+  "Kecil langkahmu, jauh jangkauan doamu.",
+  "Jangan meremehkan kekuatan seseorang yang tetap berdoa.",
+];
