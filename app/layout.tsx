@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
+import InstallPrompt from "@/components/InstallPrompt";
 import PWARegister from "@/components/PWARegister";
 
 import "./globals.css";
@@ -43,6 +44,7 @@ export default function RootLayout({
     <html lang="id">
       <body className="min-h-screen antialiased">
         <PWARegister />
+        <InstallPrompt />
         {children}
       </body>
     </html>
