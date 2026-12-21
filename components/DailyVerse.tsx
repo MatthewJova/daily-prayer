@@ -2,27 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { pickDaily } from "@/lib/daily";
+import { verseForToday } from "@/lib/daily-verse";
 import type { Verse } from "@/lib/types";
-import { verses } from "@/lib/verses";
-
-function jakartaCalendarDate(date: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Jakarta",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-
-  const value = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((part) => part.type === type)?.value ?? "";
-
-  return `${value("year")}-${value("month")}-${value("day")}`;
-}
-
-function verseForToday(): Verse {
-  return pickDaily(verses, new Date(`${jakartaCalendarDate()}T00:00:00Z`));
-}
 
 export default function DailyVerse({ fallback }: { fallback: Verse }) {
   const [verse, setVerse] = useState<Verse>(fallback);
@@ -67,7 +48,7 @@ export default function DailyVerse({ fallback }: { fallback: Verse }) {
       <blockquote className="mt-5 font-serif text-xl leading-relaxed sm:text-[1.6rem]">
         “{verse.text}”
       </blockquote>
-      <p className="mt-6 text-sm font-semibold text-rose-dark">
+      <p className="mt-6 text-sm font-semibold text-accent">
         — {verse.reference}
       </p>
       {verse.translation && (

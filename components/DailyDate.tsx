@@ -25,7 +25,7 @@ export default function DailyDate({ fallback }: { fallback: string }) {
   }, []);
 
   return (
-    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose">
+    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
       Doa harian · {date}
     </p>
   );

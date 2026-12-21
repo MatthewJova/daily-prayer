@@ -72,7 +72,7 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
         type="button"
         aria-label="Tutup"
         onClick={onClose}
-        className="absolute inset-0 h-full w-full cursor-default bg-[#2b2131]/45 backdrop-blur-sm"
+        className="absolute inset-0 h-full w-full cursor-default bg-overlay backdrop-blur-sm"
       />
       <div
         ref={panelRef}
@@ -85,7 +85,7 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
           type="button"
           onClick={onClose}
           aria-label="Tutup"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-white hover:text-ink"
+          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-subtle hover:text-primary"
         >
           <CloseIcon className="h-5 w-5" />
         </button>

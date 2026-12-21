@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import DailyDate from "@/components/DailyDate";
 import DailyQuote from "@/components/DailyQuote";
 import DailyVerse from "@/components/DailyVerse";
+import DailyVerseNotifier from "@/components/DailyVerseNotifier";
 import DonateModal from "@/components/DonateModal";
 import {
   ArrowIcon,
@@ -17,6 +18,7 @@ import {
 } from "@/components/Icons";
 import PrayerCardModal from "@/components/PrayerCardModal";
 import PrayerFormModal from "@/components/PrayerFormModal";
+import ThemeToggle from "@/components/ThemeToggle";
 import type { Verse } from "@/lib/types";
 
 type LandingProps = {
@@ -36,13 +38,13 @@ export default function Landing({ verse, quote, today }: LandingProps) {
   const openDonate = useCallback(() => setModal("donate"), []);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-cream">
+    <main className="relative min-h-screen overflow-hidden bg-canvas">
       <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col px-5 pb-10 pt-7 sm:px-8 sm:pt-9">
         <header className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose text-white shadow-lg shadow-rose/25">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-solid text-on-accent shadow-lg">
               <CrossIcon className="h-6 w-6" />
             </span>
             <div>
@@ -52,16 +54,20 @@ export default function Landing({ verse, quote, today }: LandingProps) {
               <p className="text-xs text-muted">tempat berdoa bersama</p>
             </div>
           </div>
-          <span className="hidden rounded-full border border-rose/20 bg-white/70 px-4 py-2 text-xs font-medium text-rose-dark sm:inline-flex">
-            satu doa untuk hari ini
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="hidden rounded-full border border-line bg-card px-4 py-2 text-xs font-medium text-clay sm:inline-flex">
+              satu doa untuk hari ini
+            </span>
+            <ThemeToggle />
+            <DailyVerseNotifier />
+          </div>
         </header>
 
         <section className="mt-14 sm:mt-20">
           <DailyDate fallback={today} />
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-6xl">
             Satu doa kecil,{" "}
-            <span className="text-rose">beban jadi lebih ringan.</span>
+            <span className="text-accent">beban jadi lebih ringan.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             Lihat doa yang dititipkan orang lain, atau titipkan doamu sendiri.
@@ -72,15 +78,15 @@ export default function Landing({ verse, quote, today }: LandingProps) {
 
         <section className="mt-10 grid gap-5 md:grid-cols-[1.15fr_0.85fr]">
           <article className="card-soft rounded-3xl p-7 sm:p-8">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-rose">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
               <SparkleIcon className="h-4 w-4" />
               Firman hari ini
             </div>
             <DailyVerse fallback={verse} />
           </article>
 
-          <article className="relative overflow-hidden rounded-3xl border border-white/80 bg-[#f3effb] p-7 sm:p-8">
-            <QuoteIcon className="absolute right-6 top-6 h-12 w-12 text-lilac/20" />
+          <article className="relative overflow-hidden rounded-3xl border border-line bg-subtle p-7 sm:p-8">
+            <QuoteIcon className="absolute right-6 top-6 h-12 w-12 text-accent opacity-20" />
             <DailyQuote fallback={quote} />
             <p className="mt-6 text-xs text-muted">
               Ambil yang kamu butuhkan hari ini.
@@ -99,7 +105,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
               onClick={openCard}
               className="group card-soft flex w-full items-start gap-4 rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:shadow-xl sm:p-6"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose/12 text-rose">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-subtle text-accent">
                 <EyeIcon className="h-6 w-6" />
               </span>
               <span className="min-w-0 flex-1">
@@ -111,7 +117,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
                   hari ini.
                 </span>
               </span>
-              <ArrowIcon className="hidden h-5 w-5 shrink-0 text-rose/60 transition group-hover:translate-x-0.5 sm:block" />
+              <ArrowIcon className="hidden h-5 w-5 shrink-0 text-accent opacity-60 transition group-hover:translate-x-0.5 sm:block" />
             </button>
 
             <button
@@ -119,7 +125,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
               onClick={openForm}
               className="group card-soft flex w-full items-start gap-4 rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:shadow-xl sm:p-6"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-subtle text-clay">
                 <PenIcon className="h-6 w-6" />
               </span>
               <span className="min-w-0 flex-1">
@@ -130,16 +136,16 @@ export default function Landing({ verse, quote, today }: LandingProps) {
                   Tulis doa untuk orang lain. Nama boleh anonymous.
                 </span>
               </span>
-              <ArrowIcon className="hidden h-5 w-5 shrink-0 text-gold/70 transition group-hover:translate-x-0.5 sm:block" />
+              <ArrowIcon className="hidden h-5 w-5 shrink-0 text-clay opacity-70 transition group-hover:translate-x-0.5 sm:block" />
             </button>
           </div>
         </section>
 
-        <section className="mt-12 rounded-3xl border border-gold/25 bg-gradient-to-br from-[#fff6e9] to-[#fff0f3] p-7 text-center sm:mt-14 sm:p-9">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white/80 text-gold">
+        <section className="mt-12 rounded-3xl border border-line bg-gradient-to-br from-card to-subtle p-7 text-center sm:mt-14 sm:p-9">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-card text-clay">
             <HeartIcon className="h-6 w-6" />
           </span>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-rose">
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
             Help us to keep help others
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">

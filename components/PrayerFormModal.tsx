@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 
 import { ArrowIcon, CheckIcon, HeartIcon } from "@/components/Icons";
 import Modal from "@/components/Modal";
+import { findBannedWord } from "@/lib/validation";
 
 type PrayerFormModalProps = {
   open: boolean;
@@ -20,6 +21,8 @@ export default function PrayerFormModal({ open, onClose }: PrayerFormModalProps)
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+
+  const badWord = findBannedWord(prayer) ?? (!anonymous ? findBannedWord(name) : null);
 
   const reset = () => {
     setName("");
@@ -62,7 +65,7 @@ export default function PrayerFormModal({ open, onClose }: PrayerFormModalProps)
     <Modal open={open} onClose={onClose} title="Pray for others">
       {sent ? (
         <div className="px-1 py-4 text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-rose/12 text-rose">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-subtle text-accent">
             <CheckIcon className="h-8 w-8" />
           </span>
           <h2 className="mt-5 text-2xl font-semibold tracking-tight">
@@ -95,7 +98,7 @@ export default function PrayerFormModal({ open, onClose }: PrayerFormModalProps)
       ) : (
         <>
           <div className="pr-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
               Pray for others
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -145,7 +148,7 @@ export default function PrayerFormModal({ open, onClose }: PrayerFormModalProps)
                       return !current;
                     });
                   }}
-                  className="h-4 w-4 accent-[#d2687c]"
+                  className="h-4 w-4 accent-accent-solid"
                 />
                 Kirim sebagai Anonymous
               </label>
@@ -169,10 +172,15 @@ export default function PrayerFormModal({ open, onClose }: PrayerFormModalProps)
                 onChange={(event) => setPrayer(event.target.value)}
                 required
               />
+              {badWord && (
+                <p role="status" className="mt-2 text-xs text-clay">
+                  Ada kata yang sebaiknya diganti sebelum doa dibagikan.
+                </p>
+              )}
             </div>
 
             {error && (
-              <p role="alert" className="rounded-xl bg-rose/10 px-4 py-3 text-sm text-rose-dark">
+              <p role="alert" className="rounded-xl bg-subtle px-4 py-3 text-sm text-clay">
                 {error}
               </p>
             )}

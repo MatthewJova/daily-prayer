@@ -1,13 +1,108 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ===== Design tokens: Warm Paper (default) & Candlelight (dark) ===== */
+:root {
+  color-scheme: light;
+
+  --bg-canvas: #f7f3ec;
+  --bg-card: #fcf9f4;
+  --bg-subtle: #efe9df;
+  --border-subtle: #e3dacd;
+  --text-primary: #2a2622;
+  --text-muted: #6e655b;
+  --placeholder: #9a9188;
+
+  --accent-primary: #7c8c78;
+  --accent-solid: #5e6f5a;
+  --accent-hover: #52624e;
+  --accent-secondary: #a8644b;
+  --accent-secondary-solid: #8f513b;
+  --accent-secondary-hover: #7e4532;
+  --on-accent: #fcf9f4;
+
+  --ring-accent: rgba(124, 140, 120, 0.28);
+  --overlay: rgba(42, 38, 34, 0.34);
+  --glow-one: rgba(124, 140, 120, 0.13);
+  --glow-two: rgba(168, 100, 75, 0.14);
+  --glow-three: rgba(124, 140, 120, 0.11);
+  --shadow-glass: rgba(42, 38, 34, 0.22);
+
+  --shadow-card: 0 12px 32px -12px rgba(42, 38, 34, 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #161514;
+  --bg-card: #1f1d1b;
+  --bg-subtle: #292623;
+  --border-subtle: #34302c;
+  --text-primary: #eae4da;
+  --text-muted: #a39a8e;
+  --placeholder: #7c746b;
+
+  --accent-primary: #d4a373;
+  --accent-solid: #d4a373;
+  --accent-hover: #dfb489;
+  --accent-secondary: #8ea189;
+  --accent-secondary-solid: #8ea189;
+  --accent-secondary-hover: #a0b39a;
+  --on-accent: #161514;
+
+  --ring-accent: rgba(212, 163, 115, 0.28);
+  --overlay: rgba(0, 0, 0, 0.55);
+  --glow-one: rgba(212, 163, 115, 0.1);
+  --glow-two: rgba(142, 161, 137, 0.09);
+  --glow-three: rgba(212, 163, 115, 0.07);
+  --shadow-glass: rgba(0, 0, 0, 0.5);
+
+  --shadow-card: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* Fallback untuk pengguna tanpa JavaScript yang memilih tema gelap di OS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --bg-canvas: #161514;
+    --bg-card: #1f1d1b;
+    --bg-subtle: #292623;
+    --border-subtle: #34302c;
+    --text-primary: #eae4da;
+    --text-muted: #a39a8e;
+    --placeholder: #7c746b;
+    --accent-primary: #d4a373;
+    --accent-solid: #d4a373;
+    --accent-hover: #dfb489;
+    --accent-secondary: #8ea189;
+    --accent-secondary-solid: #8ea189;
+    --accent-secondary-hover: #a0b39a;
+    --on-accent: #161514;
+    --ring-accent: rgba(212, 163, 115, 0.28);
+    --overlay: rgba(0, 0, 0, 0.55);
+    --glow-one: rgba(212, 163, 115, 0.1);
+    --glow-two: rgba(142, 161, 137, 0.09);
+    --glow-three: rgba(212, 163, 115, 0.07);
+    --shadow-glass: rgba(0, 0, 0, 0.5);
+    --shadow-card: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
+  }
+}
+
 @theme inline {
-  --color-ink: #322b3a;
-  --color-muted: #746d7d;
-  --color-cream: #fffaf4;
-  --color-rose: #d2687c;
-  --color-rose-dark: #b44f65;
-  --color-gold: #e0a04a;
-  --color-lilac: #9185c9;
+  --color-canvas: var(--bg-canvas);
+  --color-card: var(--bg-card);
+  --color-subtle: var(--bg-subtle);
+  --color-line: var(--border-subtle);
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-solid: var(--accent-solid);
+  --color-clay: var(--accent-secondary);
+  --color-clay-solid: var(--accent-secondary-solid);
+  --color-on-accent: var(--on-accent);
+  --color-overlay: var(--overlay);
+  --shadow-soft: var(--shadow-card);
 }
 
 @layer base {
@@ -16,14 +111,18 @@
   }
 
   body {
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
-    background: #f6d9e0;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
   }
 
   button,
@@ -33,18 +132,23 @@
   }
 }
 
-.hero-glow {
-  background:
-    radial-gradient(circle at 12% 8%, rgba(210, 104, 124, 0.13), transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(224, 160, 74, 0.14), transparent 40%),
-    radial-gradient(circle at 50% 92%, rgba(145, 133, 201, 0.11), transparent 45%);
+/* Kartu kaca lembut seperti gaya awal, kini memakai kertas hangat. */
+.card-soft {
+  background: color-mix(in srgb, var(--bg-card) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 75%, transparent);
+  box-shadow: 0 18px 50px -30px var(--shadow-glass);
+  backdrop-filter: blur(14px);
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
 }
 
-.card-soft {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 18px 50px -30px rgba(78, 53, 74, 0.35);
-  backdrop-filter: blur(14px);
+.hero-glow {
+  background:
+    radial-gradient(circle at 12% 8%, var(--glow-one), transparent 42%),
+    radial-gradient(circle at 88% 18%, var(--glow-two), transparent 40%),
+    radial-gradient(circle at 50% 92%, var(--glow-three), transparent 45%);
 }
 
 .btn-primary {
@@ -53,15 +157,18 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background: var(--color-rose);
-  color: white;
+  background: var(--accent-solid);
+  color: var(--on-accent);
   font-weight: 600;
-  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-  box-shadow: 0 12px 28px -14px rgba(180, 79, 101, 0.9);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+  box-shadow: 0 12px 28px -14px var(--shadow-glass);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--color-rose-dark);
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -76,31 +183,35 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 1px solid rgba(116, 109, 125, 0.25);
-  color: var(--color-ink);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
   font-weight: 600;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(116, 109, 125, 0.45);
+  background: color-mix(in srgb, var(--bg-card) 90%, transparent);
+  border-color: var(--accent-primary);
 }
 
 .field {
   width: 100%;
   border-radius: 1rem;
-  border: 1px solid rgba(116, 109, 125, 0.28);
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-card) 90%, transparent);
   padding: 0.8rem 1rem;
-  color: var(--color-ink);
+  color: var(--text-primary);
   outline: none;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .field:focus {
-  border-color: var(--color-rose);
-  box-shadow: 0 0 0 3px rgba(210, 104, 124, 0.16);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--ring-accent);
 }
 
 .field:disabled {
@@ -109,7 +220,7 @@
 }
 
 .field::placeholder {
-  color: #a9a2af;
+  color: var(--placeholder);
 }
 
 .honeypot {
@@ -118,6 +229,23 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* Ikon toggle: markup identik di server & klien, hanya CSS yang berganti. */
+.theme-icon-sun {
+  display: none;
+}
+
+.theme-icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
 }
 
 @keyframes float-in {

@@ -37,10 +37,10 @@ export default function DonateModal({ open, onClose }: DonateModalProps) {
   return (
     <Modal open={open} onClose={onClose} title="Help us to keep help others">
       <div className="px-1 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-subtle text-clay">
           <HeartIcon className="h-7 w-7" />
         </span>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-rose">
+        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
           Help us to keep help others
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -52,11 +52,11 @@ export default function DonateModal({ open, onClose }: DonateModalProps) {
           orang lain.
         </p>
 
-        <div className="mt-6 rounded-2xl border border-white/80 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-line bg-card p-6 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
             Rekening donasi
           </p>
-          <p className="mt-3 font-mono text-2xl font-semibold tracking-[0.12em] text-ink sm:text-3xl">
+          <p className="mt-3 font-mono text-2xl font-semibold tracking-[0.12em] text-primary sm:text-3xl">
             BCA · {ACCOUNT_NUMBER}
           </p>
           <button
@@ -66,7 +66,7 @@ export default function DonateModal({ open, onClose }: DonateModalProps) {
           >
             {copied ? (
               <>
-                <CheckIcon className="h-4 w-4 text-rose" />
+                <CheckIcon className="h-4 w-4 text-accent" />
                 <span role="status">Nomor tersalin</span>
               </>
             ) : (

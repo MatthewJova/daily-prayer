@@ -75,7 +75,7 @@ export default function InstallPrompt() {
       className="fixed inset-x-3 bottom-16 z-40 mx-auto max-w-md sm:inset-x-auto sm:bottom-6 sm:left-6 sm:right-auto sm:mx-0"
     >
       <div className="card-soft flex items-center gap-3 rounded-2xl p-3 shadow-xl">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose/12 text-rose">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-subtle text-accent">
           <SparkleIcon className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -97,14 +97,14 @@ export default function InstallPrompt() {
           type="button"
           aria-label="Tutup"
           onClick={() => setVisible(false)}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-white hover:text-ink"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-subtle hover:text-primary"
         >
           <CloseIcon className="h-4 w-4" />
         </button>
       </div>
 
       {showGuide && (
-        <p className="mt-2 rounded-xl bg-ink/90 px-4 py-3 text-xs leading-relaxed text-white">
+        <p className="mt-2 rounded-xl bg-card px-4 py-3 text-xs leading-relaxed text-primary">
           Chrome: buka menu browser, lalu pilih “Install Daily Prayer” atau
           “Add to Home screen”. Safari: tombol Bagikan, lalu “Add to Home
           Screen”.

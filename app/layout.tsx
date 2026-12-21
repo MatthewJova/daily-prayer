@@ -31,17 +31,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fffaf4",
+  themeColor: "#F7F3EC",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
+// Dijalankan sebelum paint agar tidak ada kedip putih saat mode malam aktif.
+const themeInit = `(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('prayer-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}r.dataset.theme=t;r.style.colorScheme=t;var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++){m[i].setAttribute('content',t==='dark'?'#161514':'#F7F3EC')}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
       <body className="min-h-screen antialiased">
         <PWARegister />
         <InstallPrompt />

@@ -3,7 +3,15 @@
 import { useCallback, useEffect, useState } from "react";
 
 import Modal from "@/components/Modal";
-import { CheckIcon, HeartIcon, PenIcon, QuoteIcon, RefreshIcon } from "@/components/Icons";
+import {
+  CheckIcon,
+  HeartIcon,
+  PenIcon,
+  QuoteIcon,
+  RefreshIcon,
+  ShareIcon,
+} from "@/components/Icons";
+import { createPrayerCardImage } from "@/lib/share-card";
 import type { Prayer } from "@/lib/types";
 
 type PrayerCardModalProps = {
@@ -31,6 +39,16 @@ export default function PrayerCardModal({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [blessed, setBlessed] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [shareUrl, setShareUrl] = useState("");
+  const [shareError, setShareError] = useState("");
+
+  useEffect(
+    () => () => {
+      if (shareUrl) URL.revokeObjectURL(shareUrl);
+    },
+    [shareUrl],
+  );
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -67,10 +85,42 @@ export default function PrayerCardModal({
     if (open) void load();
   }, [open, load]);
 
+  const share = async () => {
+    if (!prayer) return;
+    setSharing(true);
+    setShareError("");
+
+    try {
+      const blob = await createPrayerCardImage(prayer);
+      const file = new File([blob], "doa-harian-daily-prayer.png", {
+        type: "image/png",
+      });
+
+      if (
+        typeof navigator !== "undefined" &&
+        navigator.share &&
+        navigator.canShare?.({ files: [file] })
+      ) {
+        await navigator.share({
+          title: "Daily Prayer",
+          text: "Sebuah doa dari Daily Prayer",
+          files: [file],
+        });
+      } else {
+        setShareUrl(URL.createObjectURL(blob));
+      }
+    } catch (caught) {
+      if (caught instanceof DOMException && caught.name === "AbortError") return;
+      setShareError("Kartu belum bisa dibagikan. Coba lagi, ya.");
+    } finally {
+      setSharing(false);
+    }
+  };
+
   return (
     <Modal open={open} onClose={onClose} title="Doa dari orang lain">
       <div className="pr-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
           Sebuah doa untuk hari ini
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -83,17 +133,17 @@ export default function PrayerCardModal({
 
       <div className="mt-6">
         {loading ? (
-          <div className="rounded-2xl border border-white/70 bg-white/70 p-7">
-            <div className="h-4 w-28 animate-pulse rounded-full bg-rose/15" />
+          <div className="rounded-2xl border border-line bg-subtle p-7">
+            <div className="h-4 w-28 animate-pulse rounded-full bg-card" />
             <div className="mt-5 space-y-3">
-              <div className="h-4 w-full animate-pulse rounded-full bg-ink/10" />
-              <div className="h-4 w-5/6 animate-pulse rounded-full bg-ink/10" />
-              <div className="h-4 w-2/3 animate-pulse rounded-full bg-ink/10" />
+              <div className="h-4 w-full animate-pulse rounded-full bg-card" />
+              <div className="h-4 w-5/6 animate-pulse rounded-full bg-card" />
+              <div className="h-4 w-2/3 animate-pulse rounded-full bg-card" />
             </div>
           </div>
         ) : error ? (
-          <div className="rounded-2xl border border-rose/20 bg-rose/5 p-6 text-center">
-            <p className="text-sm text-ink">{error}</p>
+          <div className="rounded-2xl border border-line bg-subtle p-6 text-center">
+            <p className="text-sm text-primary">{error}</p>
             <button
               type="button"
               onClick={() => void load()}
@@ -104,8 +154,8 @@ export default function PrayerCardModal({
             </button>
           </div>
         ) : !prayer ? (
-          <div className="rounded-2xl border border-white/70 bg-white/70 p-7 text-center">
-            <HeartIcon className="mx-auto h-9 w-9 text-rose" />
+          <div className="rounded-2xl border border-line bg-card p-7 text-center">
+            <HeartIcon className="mx-auto h-9 w-9 text-accent" />
             <p className="mt-4 font-semibold">Belum ada doa yang dibagikan.</p>
             <p className="mt-2 text-sm text-muted">
               Jadilah orang pertama yang menitipkan doa di tempat ini.
@@ -120,13 +170,13 @@ export default function PrayerCardModal({
             </button>
           </div>
         ) : (
-          <article className="relative rounded-2xl border border-white/80 bg-gradient-to-br from-white to-[#fff4f1] p-7 shadow-sm">
-            <QuoteIcon className="h-8 w-8 text-rose/45" />
-            <p className="mt-4 whitespace-pre-line font-serif text-xl leading-relaxed text-ink">
+          <article className="relative rounded-2xl border border-line bg-gradient-to-br from-card to-subtle p-7 shadow-sm">
+            <QuoteIcon className="h-8 w-8 text-accent opacity-45" />
+            <p className="mt-4 whitespace-pre-line font-serif text-xl leading-relaxed text-primary">
               {prayer.prayer}
             </p>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-4">
-              <span className="inline-flex items-center gap-2 rounded-full bg-rose/10 px-3 py-1.5 text-sm font-medium text-rose-dark">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <span className="inline-flex items-center gap-2 rounded-full bg-subtle px-3 py-1.5 text-sm font-medium text-clay">
                 <HeartIcon className="h-4 w-4" />
                 {prayer.name}
               </span>
@@ -171,10 +221,62 @@ export default function PrayerCardModal({
         </div>
       )}
 
+      {prayer && !error && (
+        <button
+          type="button"
+          onClick={() => void share()}
+          disabled={sharing}
+          className="btn-ghost mt-3 w-full px-5 py-3 text-sm"
+        >
+          <ShareIcon className="h-4 w-4" />
+          {sharing ? "Menyiapkan kartu..." : "Bagikan kartu doa"}
+        </button>
+      )}
+
       {blessed && (
         <p className="mt-4 text-center text-sm text-muted">
           Doa yang kamu panjatkan berarti, meski tidak terlihat.
         </p>
+      )}
+
+      {shareError && (
+        <p role="alert" className="mt-4 text-center text-xs text-clay">
+          {shareError}
+        </p>
+      )}
+
+      {shareUrl && (
+        <div className="mt-5 rounded-2xl border border-line bg-subtle p-4 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={shareUrl}
+            alt="Pratinjau kartu doa"
+            className="mx-auto max-h-80 rounded-xl border border-line"
+          />
+          <p className="mt-3 text-xs leading-relaxed text-muted">
+            Simpan gambar ini, lalu bagikan ke Instagram Story atau WhatsApp.
+          </p>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <a
+              href={shareUrl}
+              download="doa-harian-daily-prayer.png"
+              className="btn-primary flex-1 px-5 py-3 text-sm"
+            >
+              Simpan gambar
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard?.writeText(
+                  `${prayer?.prayer ?? ""}\n— ${prayer?.name ?? ""}`,
+                );
+              }}
+              className="btn-ghost flex-1 px-5 py-3 text-sm"
+            >
+              Salin teks doa
+            </button>
+          </div>
+        </div>
       )}
     </Modal>
   );

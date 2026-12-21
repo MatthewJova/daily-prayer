@@ -31,7 +31,7 @@ export default function PWARegister() {
   return (
     <div
       role="status"
-      className="fixed inset-x-0 top-0 z-[60] bg-ink px-4 py-2 text-center text-xs font-medium text-white"
+      className="fixed inset-x-0 top-0 z-[60] bg-card px-4 py-2 text-center text-xs font-medium text-primary"
     >
       Sedang offline. Doa yang sudah tersimpan tetap bisa dibaca.
     </div>
