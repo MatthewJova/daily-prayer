@@ -9,7 +9,6 @@ import DailyVerseNotifier from "@/components/DailyVerseNotifier";
 import DonateModal from "@/components/DonateModal";
 import {
   ArrowIcon,
-  CrossIcon,
   EyeIcon,
   HeartIcon,
   PenIcon,
@@ -47,9 +46,6 @@ export default function Landing({ verse, quote, today }: LandingProps) {
       <div className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col px-5 pb-10 pt-7 sm:px-6 sm:pt-9">
         <header className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-solid text-on-accent shadow-lg">
-              <CrossIcon className="h-6 w-6" />
-            </span>
             <div>
               <p className="text-base font-semibold leading-tight tracking-tight">
                 Your Prayer
@@ -58,9 +54,6 @@ export default function Landing({ verse, quote, today }: LandingProps) {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="hidden rounded-full border border-line bg-card px-4 py-2 text-xs font-medium text-clay sm:inline-flex">
-              satu doa untuk hari ini
-            </span>
             <ThemeToggle />
             <DailyVerseNotifier />
           </div>
