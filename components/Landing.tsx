@@ -11,7 +11,6 @@ import {
   CrossIcon,
   EyeIcon,
   HeartIcon,
-  LockIcon,
   PenIcon,
   QuoteIcon,
   SparkleIcon,
@@ -54,7 +53,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
             </div>
           </div>
           <span className="hidden rounded-full border border-rose/20 bg-white/70 px-4 py-2 text-xs font-medium text-rose-dark sm:inline-flex">
-            Gratis · Tanpa login
+            satu doa untuk hari ini
           </span>
         </header>
 
@@ -65,8 +64,8 @@ export default function Landing({ verse, quote, today }: LandingProps) {
             <span className="text-rose">beban jadi lebih ringan.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Ambil doa dari orang lain, atau titipkan doamu sendiri. Tempat ini
-            dibuat sederhana, gratis, dan terbuka untuk siapa pun yang butuh
+            Lihat doa yang dititipkan orang lain, atau titipkan doamu sendiri.
+            Tempat ini dibuat sederhana dan terbuka untuk siapa pun yang butuh
             kekuatan hari ini.
           </p>
         </section>
@@ -105,10 +104,11 @@ export default function Landing({ verse, quote, today }: LandingProps) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold leading-snug">
-                  Get to know what people want to pray about you
+                  Lihat doa orang lain
                 </span>
                 <span className="mt-2 block text-xs leading-relaxed text-muted">
-                  Baca doa dari orang lain, lalu doakan mereka hari ini.
+                  Baca doa yang mereka titipkan — mungkin ada yang mendoakanmu
+                  hari ini.
                 </span>
               </span>
               <ArrowIcon className="hidden h-5 w-5 shrink-0 text-rose/60 transition group-hover:translate-x-0.5 sm:block" />
@@ -124,7 +124,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold leading-snug">
-                  Pray for others
+                  Titipkan doa
                 </span>
                 <span className="mt-2 block text-xs leading-relaxed text-muted">
                   Tulis doa untuk orang lain. Nama boleh anonymous.
@@ -146,8 +146,9 @@ export default function Landing({ verse, quote, today }: LandingProps) {
             Feel free to donate.
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted">
-            Tempat ini sengaja dibuat gratis. Jika satu doa pernah menguatkanmu,
-            bantuanmu membantu doa itu tetap sampai ke orang lain.
+            Tempat ini sengaja dibuat sederhana dan terbuka. Jika satu doa
+            pernah menguatkanmu, bantuanmu membantu doa itu tetap sampai ke
+            orang lain.
           </p>
           <button
             type="button"
@@ -165,8 +166,8 @@ export default function Landing({ verse, quote, today }: LandingProps) {
         <footer className="mt-auto flex flex-col items-center justify-between gap-3 pt-10 text-xs text-muted sm:flex-row">
           <p>Daily Prayer · dibuat untuk berbagi kekuatan.</p>
           <p className="inline-flex items-center gap-1.5">
-            <LockIcon className="h-4 w-4" />
-            Gratis · Tanpa login · Tanpa data pribadi
+            <SparkleIcon className="h-4 w-4" />
+            doa kecil · setiap hari
           </p>
         </footer>
       </div>

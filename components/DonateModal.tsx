@@ -47,7 +47,7 @@ export default function DonateModal({ open, onClose }: DonateModalProps) {
           Feel free to donate.
         </h2>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
-          Tempat ini sengaja dibuat gratis dan tanpa login. Jika doa di sini
+          Tempat ini sengaja dibuat sederhana dan terbuka. Jika doa di sini
           pernah menguatkanmu, bantuanmu menjaga pintunya tetap terbuka untuk
           orang lain.
         </p>

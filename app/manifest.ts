@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Daily Prayer — Tempat Berdoa Bersama",
     short_name: "Daily Prayer",
     description:
-      "Baca doa dari orang lain, titipkan doamu, dan temukan firman serta kata penguat harian. Gratis dan tanpa login.",
+      "Lihat doa yang dititipkan orang lain, titipkan doamu, dan temukan firman serta kata penguat harian. Sederhana dan terbuka untuk semua.",
     start_url: "/",
     scope: "/",
     display: "standalone",

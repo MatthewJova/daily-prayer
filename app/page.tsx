@@ -3,6 +3,8 @@ import { pickDaily } from "@/lib/daily";
 import { quotes } from "@/lib/quotes";
 import { verses } from "@/lib/verses";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   const today = new Intl.DateTimeFormat("id-ID", {
     timeZone: "Asia/Jakarta",
