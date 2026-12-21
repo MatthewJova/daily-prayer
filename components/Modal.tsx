@@ -79,7 +79,7 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="card-soft float-in relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl p-6 sm:rounded-3xl sm:p-8"
+        className="card-soft paper-grain float-in relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[20px] p-6 sm:rounded-[20px] sm:p-8"
       >
         <button
           type="button"

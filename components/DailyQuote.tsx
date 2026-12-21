@@ -34,7 +34,7 @@ export default function DailyQuote({ fallback }: DailyQuoteProps) {
       <div className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
         Kata penguat hari ini{quote?.topic ? ` · ${quote.topic}` : ""}
       </div>
-      <p className="relative mt-5 text-lg leading-relaxed sm:text-xl">
+      <p className="relative mt-5 font-serif text-[17px] leading-[1.8] text-primary sm:text-[19px]">
         “{quote?.text ?? fallback}”
       </p>
     </>

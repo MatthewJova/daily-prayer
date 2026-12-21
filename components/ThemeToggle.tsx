@@ -21,7 +21,7 @@ export default function ThemeToggle() {
     document
       .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
       .forEach((meta) => {
-        meta.setAttribute("content", next === "dark" ? "#161514" : "#F7F3EC");
+        meta.setAttribute("content", next === "dark" ? "#160E10" : "#F8F4F2");
       });
   };
 
@@ -29,8 +29,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Ganti tema siang atau malam"
-      title="Ganti tema siang atau malam"
+      aria-label="Ganti tema terang atau gelap"
+      title="Ganti tema terang atau gelap"
       className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-card text-muted transition-colors duration-300 hover:bg-subtle hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <SunIcon className="theme-icon-sun h-5 w-5" />

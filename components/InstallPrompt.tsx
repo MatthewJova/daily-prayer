@@ -75,7 +75,7 @@ export default function InstallPrompt() {
       className="fixed inset-x-3 bottom-16 z-40 mx-auto max-w-md sm:inset-x-auto sm:bottom-6 sm:left-6 sm:right-auto sm:mx-0"
     >
       <div className="card-soft flex items-center gap-3 rounded-2xl p-3 shadow-xl">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-subtle text-accent">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
           <SparkleIcon className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">

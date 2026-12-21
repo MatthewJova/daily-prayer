@@ -2,94 +2,110 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ===== Design tokens: Warm Paper (default) & Candlelight (dark) ===== */
+/* ===== Ivory & Rich Burgundy / Velvet Wine ===== */
 :root {
   color-scheme: light;
 
-  --bg-canvas: #f7f3ec;
-  --bg-card: #fcf9f4;
-  --bg-subtle: #efe9df;
-  --border-subtle: #e3dacd;
-  --text-primary: #2a2622;
-  --text-muted: #6e655b;
-  --placeholder: #9a9188;
+  --bg-canvas: #f8f4f2;
+  --bg-card: #fdfbf9;
+  --bg-subtle: #f0e8e6;
+  --border-subtle: #e2d4d2;
+  --text-primary: #2b1b1e;
+  --text-muted: #6e5559;
+  --placeholder: #9a7e83;
 
-  --accent-primary: #7c8c78;
-  --accent-solid: #5e6f5a;
-  --accent-hover: #52624e;
-  --accent-secondary: #a8644b;
-  --accent-secondary-solid: #8f513b;
-  --accent-secondary-hover: #7e4532;
-  --on-accent: #fcf9f4;
+  --accent-primary: #6b1d2f;
+  --accent-solid: #6b1d2f;
+  --accent-solid-hover: #531423;
+  --accent-soft: rgba(107, 29, 47, 0.08);
+  --accent-border: #8c3246;
+  --on-accent: #f8f4f2;
 
-  --ring-accent: rgba(124, 140, 120, 0.28);
-  --overlay: rgba(42, 38, 34, 0.34);
-  --glow-one: rgba(124, 140, 120, 0.13);
-  --glow-two: rgba(168, 100, 75, 0.14);
-  --glow-three: rgba(124, 140, 120, 0.11);
-  --shadow-glass: rgba(42, 38, 34, 0.22);
+  --ring-accent: rgba(107, 29, 47, 0.22);
+  --overlay: rgba(43, 27, 30, 0.34);
+  --glow-one: rgba(107, 29, 47, 0.07);
+  --glow-two: rgba(140, 50, 70, 0.05);
+  --shadow-glass: rgba(43, 27, 30, 0.18);
+  --grain-opacity: 0.03;
 
-  --shadow-card: 0 12px 32px -12px rgba(42, 38, 34, 0.08);
+  --shadow-card: 0 12px 32px -12px rgba(43, 27, 30, 0.1);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #161514;
-  --bg-card: #1f1d1b;
-  --bg-subtle: #292623;
-  --border-subtle: #34302c;
-  --text-primary: #eae4da;
-  --text-muted: #a39a8e;
-  --placeholder: #7c746b;
+  --bg-canvas: #160e10;
+  --bg-card: #201518;
+  --bg-subtle: #2a1c20;
+  --border-subtle: #3d282e;
+  --text-primary: #f3eae8;
+  --text-muted: #b59ba0;
+  --placeholder: #8a6c73;
 
-  --accent-primary: #d4a373;
-  --accent-solid: #d4a373;
-  --accent-hover: #dfb489;
-  --accent-secondary: #8ea189;
-  --accent-secondary-solid: #8ea189;
-  --accent-secondary-hover: #a0b39a;
-  --on-accent: #161514;
+  --accent-primary: #c86d7e;
+  --accent-solid: #7a2236;
+  --accent-solid-hover: #912a42;
+  --accent-soft: rgba(200, 109, 126, 0.14);
+  --accent-border: #9e4455;
+  --on-accent: #f3eae8;
 
-  --ring-accent: rgba(212, 163, 115, 0.28);
+  --ring-accent: rgba(200, 109, 126, 0.25);
   --overlay: rgba(0, 0, 0, 0.55);
-  --glow-one: rgba(212, 163, 115, 0.1);
-  --glow-two: rgba(142, 161, 137, 0.09);
-  --glow-three: rgba(212, 163, 115, 0.07);
+  --glow-one: rgba(200, 109, 126, 0.06);
+  --glow-two: rgba(122, 34, 54, 0.08);
   --shadow-glass: rgba(0, 0, 0, 0.5);
+  --grain-opacity: 0.025;
 
-  --shadow-card: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
 }
 
-/* Fallback untuk pengguna tanpa JavaScript yang memilih tema gelap di OS. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
     color-scheme: dark;
-    --bg-canvas: #161514;
-    --bg-card: #1f1d1b;
-    --bg-subtle: #292623;
-    --border-subtle: #34302c;
-    --text-primary: #eae4da;
-    --text-muted: #a39a8e;
-    --placeholder: #7c746b;
-    --accent-primary: #d4a373;
-    --accent-solid: #d4a373;
-    --accent-hover: #dfb489;
-    --accent-secondary: #8ea189;
-    --accent-secondary-solid: #8ea189;
-    --accent-secondary-hover: #a0b39a;
-    --on-accent: #161514;
-    --ring-accent: rgba(212, 163, 115, 0.28);
+    --bg-canvas: #160e10;
+    --bg-card: #201518;
+    --bg-subtle: #2a1c20;
+    --border-subtle: #3d282e;
+    --text-primary: #f3eae8;
+    --text-muted: #b59ba0;
+    --placeholder: #8a6c73;
+    --accent-primary: #c86d7e;
+    --accent-solid: #7a2236;
+    --accent-solid-hover: #912a42;
+    --accent-soft: rgba(200, 109, 126, 0.14);
+    --accent-border: #9e4455;
+    --on-accent: #f3eae8;
+    --ring-accent: rgba(200, 109, 126, 0.25);
     --overlay: rgba(0, 0, 0, 0.55);
-    --glow-one: rgba(212, 163, 115, 0.1);
-    --glow-two: rgba(142, 161, 137, 0.09);
-    --glow-three: rgba(212, 163, 115, 0.07);
+    --glow-one: rgba(200, 109, 126, 0.06);
+    --glow-two: rgba(122, 34, 54, 0.08);
     --shadow-glass: rgba(0, 0, 0, 0.5);
-    --shadow-card: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
+    --grain-opacity: 0.025;
+    --shadow-card: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
   }
 }
 
+/* Titik nada burgundy untuk tiap tema emosi. */
+[data-prayer-theme="anxiety"] { --theme-dot: #6b1d2f; }
+[data-prayer-theme="fear"] { --theme-dot: #4f1623; }
+[data-prayer-theme="lonely"] { --theme-dot: #8c3b4e; }
+[data-prayer-theme="grief"] { --theme-dot: #5c2233; }
+[data-prayer-theme="tired"] { --theme-dot: #7d4450; }
+[data-prayer-theme="hope"] { --theme-dot: #9e4455; }
+[data-prayer-theme="general"] { --theme-dot: #806268; }
+
+[data-theme="dark"][data-prayer-theme="anxiety"] { --theme-dot: #c86d7e; }
+[data-theme="dark"][data-prayer-theme="fear"] { --theme-dot: #a85465; }
+[data-theme="dark"][data-prayer-theme="lonely"] { --theme-dot: #d68897; }
+[data-theme="dark"][data-prayer-theme="grief"] { --theme-dot: #b66e80; }
+[data-theme="dark"][data-prayer-theme="tired"] { --theme-dot: #bf8390; }
+[data-theme="dark"][data-prayer-theme="hope"] { --theme-dot: #dda0ab; }
+[data-theme="dark"][data-prayer-theme="general"] { --theme-dot: #a6888e; }
+
 @theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-lora);
+
   --color-canvas: var(--bg-canvas);
   --color-card: var(--bg-card);
   --color-subtle: var(--bg-subtle);
@@ -98,10 +114,13 @@
   --color-muted: var(--text-muted);
   --color-accent: var(--accent-primary);
   --color-accent-solid: var(--accent-solid);
-  --color-clay: var(--accent-secondary);
-  --color-clay-solid: var(--accent-secondary-solid);
+  --color-accent-hover: var(--accent-solid-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
   --color-on-accent: var(--on-accent);
   --color-overlay: var(--overlay);
+  --color-clay: var(--accent-border);
+  --color-clay-solid: var(--accent-solid);
   --shadow-soft: var(--shadow-card);
 }
 
@@ -113,6 +132,7 @@
   body {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
     transition:
       background-color 300ms ease,
       color 300ms ease;
@@ -121,7 +141,7 @@
   }
 
   ::selection {
-    background: var(--bg-subtle);
+    background: var(--accent-soft);
     color: var(--text-primary);
   }
 
@@ -132,23 +152,62 @@
   }
 }
 
-/* Kartu kaca lembut seperti gaya awal, kini memakai kertas hangat. */
+/* Permukaan kartu + tekstur kertas sangat halus. */
 .card-soft {
-  background: color-mix(in srgb, var(--bg-card) 82%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border-subtle) 75%, transparent);
-  box-shadow: 0 18px 50px -30px var(--shadow-glass);
-  backdrop-filter: blur(14px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
   transition:
     background-color 300ms ease,
     border-color 300ms ease,
     box-shadow 300ms ease;
 }
 
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Nuansa tumpukan kartu di belakang kartu aktif. */
+.deck-back {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+.deck-back-one {
+  z-index: -2;
+  transform: rotate(-1.5deg) translateY(7px) scale(0.985);
+}
+
+.deck-back-two {
+  z-index: -3;
+  transform: rotate(1.5deg) translateY(3px) scale(0.992);
+}
+
 .hero-glow {
   background:
     radial-gradient(circle at 12% 8%, var(--glow-one), transparent 42%),
-    radial-gradient(circle at 88% 18%, var(--glow-two), transparent 40%),
-    radial-gradient(circle at 50% 92%, var(--glow-three), transparent 45%);
+    radial-gradient(circle at 88% 18%, var(--glow-two), transparent 40%);
 }
 
 .btn-primary {
@@ -161,19 +220,19 @@
   color: var(--on-accent);
   font-weight: 600;
   transition:
-    transform 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
-  box-shadow: 0 12px 28px -14px var(--shadow-glass);
+    background-color 300ms ease,
+    transform 200ms ease,
+    box-shadow 300ms ease;
+  box-shadow: 0 12px 28px -16px var(--ring-accent);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
+  background: var(--accent-solid-hover);
   transform: translateY(-1px);
 }
 
 .btn-primary:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -187,26 +246,26 @@
   color: var(--text-primary);
   font-weight: 600;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease;
+    background-color 300ms ease,
+    border-color 300ms ease;
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--bg-card) 90%, transparent);
-  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 
 .field {
   width: 100%;
   border-radius: 1rem;
   border: 1px solid var(--border-subtle);
-  background: color-mix(in srgb, var(--bg-card) 90%, transparent);
+  background: var(--bg-subtle);
   padding: 0.8rem 1rem;
   color: var(--text-primary);
   outline: none;
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+    border-color 300ms ease,
+    box-shadow 300ms ease;
 }
 
 .field:focus {
@@ -215,11 +274,26 @@
 }
 
 .field:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .field::placeholder {
+  color: var(--placeholder);
+}
+
+.field-bare {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--text-primary);
+  outline: none;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.field-bare::placeholder {
   color: var(--placeholder);
 }
 
@@ -231,7 +305,7 @@
   overflow: hidden;
 }
 
-/* Ikon toggle: markup identik di server & klien, hanya CSS yang berganti. */
+/* Ikon toggle tetap identik di server & klien. */
 .theme-icon-sun {
   display: none;
 }
@@ -248,10 +322,10 @@
   display: none;
 }
 
-@keyframes float-in {
+@keyframes card-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -259,8 +333,18 @@
   }
 }
 
-.float-in {
-  animation: float-in 240ms ease-out both;
+.card-enter {
+  animation: card-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes amin-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.amin-pop {
+  animation: amin-pop 320ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -268,7 +352,8 @@
     scroll-behavior: auto;
   }
 
-  .float-in {
+  .card-enter,
+  .amin-pop {
     animation: none;
   }
 

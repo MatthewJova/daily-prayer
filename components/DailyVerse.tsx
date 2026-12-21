@@ -45,7 +45,7 @@ export default function DailyVerse({ fallback }: { fallback: Verse }) {
 
   return (
     <>
-      <blockquote className="mt-5 font-serif text-xl leading-relaxed sm:text-[1.6rem]">
+      <blockquote className="mt-5 font-serif text-[17px] leading-[1.8] text-primary sm:text-[19px]">
         “{verse.text}”
       </blockquote>
       <p className="mt-6 text-sm font-semibold text-accent">

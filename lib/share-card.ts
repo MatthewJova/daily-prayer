@@ -79,20 +79,20 @@ export function createPrayerCardImage(prayer: Prayer): Promise<Blob> {
   const ctx = canvas.getContext("2d");
   if (!ctx) return Promise.reject(new Error("Kanvas tidak tersedia."));
 
-  const canvasColor = token("--bg-canvas", "#f7f3ec");
-  const cardColor = token("--bg-card", "#fcf9f4");
-  const subtleColor = token("--bg-subtle", "#efe9df");
-  const lineColor = token("--border-subtle", "#e3dacd");
-  const primaryColor = token("--text-primary", "#2a2622");
-  const mutedColor = token("--text-muted", "#6e655b");
-  const accentColor = token("--accent-primary", "#7c8c78");
-  const accentSolid = token("--accent-solid", "#5e6f5a");
-  const onAccent = token("--on-accent", "#fcf9f4");
-  const secondaryColor = token("--accent-secondary", "#a8644b");
-  const shadowColor = token("--shadow-glass", "rgba(42, 38, 34, 0.22)");
-  const glowOne = token("--glow-one", "rgba(124, 140, 120, 0.13)");
-  const glowTwo = token("--glow-two", "rgba(168, 100, 75, 0.14)");
-  const glowThree = token("--glow-three", "rgba(124, 140, 120, 0.11)");
+  const canvasColor = token("--bg-canvas", "#f8f4f2");
+  const cardColor = token("--bg-card", "#fdfbf9");
+  const subtleColor = token("--bg-subtle", "#f0e8e6");
+  const lineColor = token("--border-subtle", "#e2d4d2");
+  const primaryColor = token("--text-primary", "#2b1b1e");
+  const mutedColor = token("--text-muted", "#6e5559");
+  const accentColor = token("--accent-primary", "#6b1d2f");
+  const accentSolid = token("--accent-solid", "#6b1d2f");
+  const onAccent = token("--on-accent", "#f8f4f2");
+  const secondaryColor = token("--accent-border", "#8c3246");
+  const shadowColor = token("--shadow-glass", "rgba(43, 27, 30, 0.18)");
+  const glowOne = token("--glow-one", "rgba(107, 29, 47, 0.07)");
+  const glowTwo = token("--glow-two", "rgba(140, 50, 70, 0.05)");
+  const glowThree = token("--glow-three", "rgba(107, 29, 47, 0.05)");
 
   ctx.fillStyle = canvasColor;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);

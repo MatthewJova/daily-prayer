@@ -2,15 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import { HeartIcon, PenIcon, RefreshIcon, ShareIcon } from "@/components/Icons";
 import Modal from "@/components/Modal";
-import {
-  CheckIcon,
-  HeartIcon,
-  PenIcon,
-  QuoteIcon,
-  RefreshIcon,
-  ShareIcon,
-} from "@/components/Icons";
+import { PrayerReadCard } from "@/components/PrayerCard";
+import { detectPrayerTheme } from "@/lib/prayer-theme";
 import { createPrayerCardImage } from "@/lib/share-card";
 import type { Prayer } from "@/lib/types";
 
@@ -20,7 +15,10 @@ type PrayerCardModalProps = {
   onWrite: () => void;
 };
 
+const AMIN_KEY = "prayer-amin-counts";
+
 function formatDate(value: string): string {
+  if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   return new Intl.DateTimeFormat("id-ID", {
@@ -39,9 +37,24 @@ export default function PrayerCardModal({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [blessed, setBlessed] = useState(false);
+  const [aminCounts, setAminCounts] = useState<Record<string, number>>({});
   const [sharing, setSharing] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
   const [shareError, setShareError] = useState("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(AMIN_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        if (parsed && typeof parsed === "object") {
+          setAminCounts(parsed as Record<string, number>);
+        }
+      }
+    } catch {
+      // Abaikan penyimpanan yang tidak tersedia.
+    }
+  }, []);
 
   useEffect(
     () => () => {
@@ -84,6 +97,20 @@ export default function PrayerCardModal({
   useEffect(() => {
     if (open) void load();
   }, [open, load]);
+
+  const bless = () => {
+    if (!prayer || blessed) return;
+    setBlessed(true);
+    setAminCounts((current) => {
+      const next = { ...current, [prayer.id]: (current[prayer.id] ?? 0) + 1 };
+      try {
+        localStorage.setItem(AMIN_KEY, JSON.stringify(next));
+      } catch {
+        // Abaikan penyimpanan yang tidak tersedia.
+      }
+      return next;
+    });
+  };
 
   const share = async () => {
     if (!prayer) return;
@@ -133,12 +160,12 @@ export default function PrayerCardModal({
 
       <div className="mt-6">
         {loading ? (
-          <div className="rounded-2xl border border-line bg-subtle p-7">
-            <div className="h-4 w-28 animate-pulse rounded-full bg-card" />
+          <div className="card-soft paper-grain rounded-[20px] p-7">
+            <div className="h-4 w-28 animate-pulse rounded-full bg-subtle" />
             <div className="mt-5 space-y-3">
-              <div className="h-4 w-full animate-pulse rounded-full bg-card" />
-              <div className="h-4 w-5/6 animate-pulse rounded-full bg-card" />
-              <div className="h-4 w-2/3 animate-pulse rounded-full bg-card" />
+              <div className="h-4 w-full animate-pulse rounded-full bg-subtle" />
+              <div className="h-4 w-5/6 animate-pulse rounded-full bg-subtle" />
+              <div className="h-4 w-2/3 animate-pulse rounded-full bg-subtle" />
             </div>
           </div>
         ) : error ? (
@@ -154,7 +181,7 @@ export default function PrayerCardModal({
             </button>
           </div>
         ) : !prayer ? (
-          <div className="rounded-2xl border border-line bg-card p-7 text-center">
+          <div className="card-soft rounded-2xl p-7 text-center">
             <HeartIcon className="mx-auto h-9 w-9 text-accent" />
             <p className="mt-4 font-semibold">Belum ada doa yang dibagikan.</p>
             <p className="mt-2 text-sm text-muted">
@@ -170,66 +197,38 @@ export default function PrayerCardModal({
             </button>
           </div>
         ) : (
-          <article className="relative rounded-2xl border border-line bg-gradient-to-br from-card to-subtle p-7 shadow-sm">
-            <QuoteIcon className="h-8 w-8 text-accent opacity-45" />
-            <p className="mt-4 whitespace-pre-line font-serif text-xl leading-relaxed text-primary">
-              {prayer.prayer}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-              <span className="inline-flex items-center gap-2 rounded-full bg-subtle px-3 py-1.5 text-sm font-medium text-clay">
-                <HeartIcon className="h-4 w-4" />
-                {prayer.name}
-              </span>
-              {prayer.createdAt && (
-                <span className="text-xs text-muted">
-                  {formatDate(prayer.createdAt)}
-                </span>
-              )}
-            </div>
-          </article>
+          <PrayerReadCard
+            prayer={prayer}
+            themeKey={detectPrayerTheme(prayer.prayer)}
+            blessed={blessed}
+            onBless={bless}
+            count={aminCounts[prayer.id] ?? 0}
+            meta={formatDate(prayer.createdAt)}
+            deck
+            className="card-enter"
+            actions={
+              <button
+                type="button"
+                onClick={() => void share()}
+                disabled={sharing}
+                className="btn-ghost px-4 py-2 text-xs"
+              >
+                <ShareIcon className="h-4 w-4" />
+                {sharing ? "Menyiapkan..." : "Bagikan"}
+              </button>
+            }
+          />
         )}
       </div>
 
       {prayer && !error && (
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <button
-            type="button"
-            onClick={() => void load()}
-            className="btn-ghost flex-1 px-5 py-3 text-sm"
-          >
-            <RefreshIcon className="h-4 w-4" />
-            Lihat doa lain
-          </button>
-          <button
-            type="button"
-            onClick={() => setBlessed(true)}
-            disabled={blessed}
-            className="btn-primary flex-1 px-5 py-3 text-sm"
-          >
-            {blessed ? (
-              <>
-                <CheckIcon className="h-4 w-4" />
-                Terima kasih sudah mendoakan
-              </>
-            ) : (
-              <>
-                <HeartIcon className="h-4 w-4" />
-                Saya sudah mendoakan
-              </>
-            )}
-          </button>
-        </div>
-      )}
-
-      {prayer && !error && (
         <button
           type="button"
-          onClick={() => void share()}
-          disabled={sharing}
-          className="btn-ghost mt-3 w-full px-5 py-3 text-sm"
+          onClick={() => void load()}
+          className="btn-ghost mt-6 w-full px-5 py-3 text-sm"
         >
-          <ShareIcon className="h-4 w-4" />
-          {sharing ? "Menyiapkan kartu..." : "Bagikan kartu doa"}
+          <RefreshIcon className="h-4 w-4" />
+          Lihat doa lain
         </button>
       )}
 

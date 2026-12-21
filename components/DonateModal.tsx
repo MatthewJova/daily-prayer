@@ -37,7 +37,7 @@ export default function DonateModal({ open, onClose }: DonateModalProps) {
   return (
     <Modal open={open} onClose={onClose} title="Help us to keep help others">
       <div className="px-1 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-subtle text-clay">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent-soft text-accent">
           <HeartIcon className="h-7 w-7" />
         </span>
         <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
@@ -52,17 +52,17 @@ export default function DonateModal({ open, onClose }: DonateModalProps) {
           orang lain.
         </p>
 
-        <div className="mt-6 rounded-2xl border border-line bg-card p-6 shadow-sm">
+        <div className="card-soft paper-grain mt-6 rounded-[20px] p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
             Rekening donasi
           </p>
-          <p className="mt-3 font-mono text-2xl font-semibold tracking-[0.12em] text-primary sm:text-3xl">
+          <p className="mt-3 font-sans text-2xl font-semibold tabular-nums tracking-[0.08em] text-primary sm:text-3xl">
             BCA · {ACCOUNT_NUMBER}
           </p>
           <button
             type="button"
             onClick={() => void copy()}
-            className="btn-ghost mt-5 px-6 py-3 text-sm"
+            className={`btn-ghost mt-5 px-6 py-3 text-sm ${copied ? "border-accent bg-accent-soft" : ""}`}
           >
             {copied ? (
               <>
