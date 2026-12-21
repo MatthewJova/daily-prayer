@@ -49,7 +49,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
             </span>
             <div>
               <p className="text-base font-semibold leading-tight tracking-tight">
-                Daily Prayer
+                Your Prayer
               </p>
               <p className="text-xs text-muted">tempat berdoa bersama</p>
             </div>
@@ -170,7 +170,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
         </section>
 
         <footer className="mt-auto flex flex-col items-center justify-between gap-3 pt-10 text-xs text-muted sm:flex-row">
-          <p>Daily Prayer · dibuat untuk berbagi kekuatan.</p>
+          <p>Your Prayer · dibuat untuk berbagi kekuatan.</p>
           <p className="inline-flex items-center gap-1.5">
             <SparkleIcon className="h-4 w-4" />
             doa kecil · setiap hari

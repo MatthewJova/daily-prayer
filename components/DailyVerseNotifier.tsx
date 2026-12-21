@@ -39,7 +39,7 @@ export default function DailyVerseNotifier() {
 
     try {
       if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-        const notification = new Notification("Ayat harian · Daily Prayer", options);
+        const notification = new Notification("Ayat harian · Your Prayer", options);
         notification.onclick = () => {
           window.focus();
           window.location.href = "/";
@@ -47,7 +47,7 @@ export default function DailyVerseNotifier() {
         };
       } else if (typeof navigator !== "undefined" && navigator.serviceWorker) {
         const registration = await navigator.serviceWorker.ready;
-        await registration.showNotification("Ayat harian · Daily Prayer", options);
+        await registration.showNotification("Ayat harian · Your Prayer", options);
       }
       localStorage.setItem(LAST_KEY, jakartaCalendarDate());
     } catch {
@@ -107,7 +107,7 @@ export default function DailyVerseNotifier() {
       }
       setEnabled(false);
       if (timer.current) clearTimeout(timer.current);
-      setNote("Notifikasi ayat harian dimatikan.");
+      setNote("Dimatikan.");
       return;
     }
 
@@ -127,7 +127,7 @@ export default function DailyVerseNotifier() {
       // Abaikan penyimpanan yang tidak tersedia.
     }
     setEnabled(true);
-    setNote("Aktif. Contoh notifikasi dikirim sekarang.");
+    setNote("Aktif. Notifikasi dikirim.");
     void send().finally(schedule);
   };
 

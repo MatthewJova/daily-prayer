@@ -80,7 +80,7 @@ export default function InstallPrompt() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold leading-tight">
-            Pasang Daily Prayer
+            Pasang Your Prayer
           </p>
           <p className="mt-0.5 text-xs text-muted">
             Buka lebih cepat dan bisa dibaca saat offline.
@@ -105,7 +105,7 @@ export default function InstallPrompt() {
 
       {showGuide && (
         <p className="mt-2 rounded-xl bg-card px-4 py-3 text-xs leading-relaxed text-primary">
-          Chrome: buka menu browser, lalu pilih “Install Daily Prayer” atau
+          Chrome: buka menu browser, lalu pilih “Install Your Prayer” atau
           “Add to Home screen”. Safari: tombol Bagikan, lalu “Add to Home
           Screen”.
         </p>

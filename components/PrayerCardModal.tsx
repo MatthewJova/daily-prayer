@@ -92,7 +92,7 @@ export default function PrayerCardModal({
 
     try {
       const blob = await createPrayerCardImage(prayer);
-      const file = new File([blob], "doa-harian-daily-prayer.png", {
+      const file = new File([blob], "doa-harian-your-prayer.png", {
         type: "image/png",
       });
 
@@ -102,8 +102,8 @@ export default function PrayerCardModal({
         navigator.canShare?.({ files: [file] })
       ) {
         await navigator.share({
-          title: "Daily Prayer",
-          text: "Sebuah doa dari Daily Prayer",
+          title: "Your Prayer",
+          text: "Sebuah doa dari Your Prayer",
           files: [file],
         });
       } else {
@@ -259,7 +259,7 @@ export default function PrayerCardModal({
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <a
               href={shareUrl}
-              download="doa-harian-daily-prayer.png"
+              download="doa-harian-your-prayer.png"
               className="btn-primary flex-1 px-5 py-3 text-sm"
             >
               Simpan gambar

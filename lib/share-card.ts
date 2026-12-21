@@ -141,7 +141,7 @@ export function createPrayerCardImage(prayer: Prayer): Promise<Blob> {
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = primaryColor;
   ctx.font = '600 34px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.fillText("Daily Prayer", left + 74, 177);
+  ctx.fillText("Your Prayer", left + 74, 177);
   ctx.fillStyle = mutedColor;
   ctx.font = '22px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
   ctx.fillText("tempat berdoa bersama", left + 74, 203);

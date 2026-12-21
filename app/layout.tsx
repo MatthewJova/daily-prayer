@@ -6,14 +6,14 @@ import PWARegister from "@/components/PWARegister";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  applicationName: "Daily Prayer",
-  title: "Daily Prayer — Satu doa kecil, beban jadi lebih ringan",
+  applicationName: "Your Prayer",
+  title: "Your Prayer — Satu doa kecil, beban jadi lebih ringan",
   description:
     "Lihat doa yang dititipkan orang lain, titipkan doamu, dan temukan kata penguat serta firman harian. Sederhana dan terbuka untuk siapa pun yang butuh kekuatan hari ini.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Daily Prayer",
+    title: "Your Prayer",
     statusBarStyle: "default",
   },
   icons: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     apple: "/icon-192.png",
   },
   openGraph: {
-    title: "Daily Prayer",
+    title: "Your Prayer",
     description: "Satu doa kecil, beban jadi lebih ringan.",
     type: "website",
   },

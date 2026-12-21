@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Daily Prayer — Tempat Berdoa Bersama",
-    short_name: "Daily Prayer",
+    name: "Your Prayer — Tempat Berdoa Bersama",
+    short_name: "Your Prayer",
     description:
       "Lihat doa yang dititipkan orang lain, titipkan doamu, dan temukan firman serta kata penguat harian. Sederhana dan terbuka untuk semua.",
     start_url: "/",
