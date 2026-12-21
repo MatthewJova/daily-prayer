@@ -9,6 +9,7 @@ export type Prayer = {
 export type Verse = {
   text: string;
   reference: string;
+  translation?: string;
 };
 
 export type PrayerInput = {

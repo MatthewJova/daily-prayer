@@ -2,7 +2,9 @@
 
 import { useCallback, useState } from "react";
 
+import DailyDate from "@/components/DailyDate";
 import DailyQuote from "@/components/DailyQuote";
+import DailyVerse from "@/components/DailyVerse";
 import DonateModal from "@/components/DonateModal";
 import {
   ArrowIcon,
@@ -57,9 +59,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
         </header>
 
         <section className="mt-14 sm:mt-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose">
-            Doa harian · {today}
-          </p>
+          <DailyDate fallback={today} />
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-6xl">
             Satu doa kecil,{" "}
             <span className="text-rose">beban jadi lebih ringan.</span>
@@ -77,12 +77,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
               <SparkleIcon className="h-4 w-4" />
               Firman hari ini
             </div>
-            <blockquote className="mt-5 font-serif text-xl leading-relaxed sm:text-[1.6rem]">
-              “{verse.text}”
-            </blockquote>
-            <p className="mt-6 text-sm font-semibold text-rose-dark">
-              — {verse.reference}
-            </p>
+            <DailyVerse fallback={verse} />
           </article>
 
           <article className="relative overflow-hidden rounded-3xl border border-white/80 bg-[#f3effb] p-7 sm:p-8">
