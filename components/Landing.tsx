@@ -7,6 +7,7 @@ import DailyQuote from "@/components/DailyQuote";
 import DailyVerse from "@/components/DailyVerse";
 import DailyVerseNotifier from "@/components/DailyVerseNotifier";
 import DonateModal from "@/components/DonateModal";
+import OnboardingTour from "@/components/OnboardingTour";
 import {
   ArrowIcon,
   EyeIcon,
@@ -30,7 +31,9 @@ type ModalName = "card" | "form" | "donate" | null;
 
 export default function Landing({ verse, quote, today }: LandingProps) {
   const [modal, setModal] = useState<ModalName>(null);
+  const [tourKey, setTourKey] = useState(0);
 
+  const replayTour = useCallback(() => setTourKey((key) => key + 1), []);
   const close = useCallback(() => setModal(null), []);
   const openCard = useCallback(() => setModal("card"), []);
   const openForm = useCallback(() => setModal("form"), []);
@@ -54,6 +57,15 @@ export default function Landing({ verse, quote, today }: LandingProps) {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={replayTour}
+              aria-label="Tampilkan panduan"
+              title="Tampilkan panduan"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-sm font-semibold text-muted transition hover:text-primary"
+            >
+              ?
+            </button>
             <ThemeToggle />
             <DailyVerseNotifier />
           </div>
@@ -73,7 +85,10 @@ export default function Landing({ verse, quote, today }: LandingProps) {
         </section>
 
         <section className="mt-10 grid gap-5 md:grid-cols-[1.15fr_0.85fr]">
-          <article className="card-soft paper-grain card-enter rounded-[20px] p-6 sm:p-8">
+          <article
+            data-tour="verse"
+            className="card-soft paper-grain card-enter rounded-[20px] p-6 sm:p-8"
+          >
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
               <SparkleIcon className="h-4 w-4" />
               Firman hari ini
@@ -81,7 +96,10 @@ export default function Landing({ verse, quote, today }: LandingProps) {
             <DailyVerse fallback={verse} />
           </article>
 
-          <article className="card-soft paper-grain card-enter relative overflow-hidden rounded-[20px] p-6 sm:p-8">
+          <article
+            data-tour="quote"
+            className="card-soft paper-grain card-enter relative overflow-hidden rounded-[20px] p-6 sm:p-8"
+          >
             <QuoteIcon className="absolute right-6 top-6 h-12 w-12 text-accent opacity-20" />
             <DailyQuote fallback={quote} />
             <p className="mt-6 text-xs text-muted">
@@ -98,6 +116,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <button
               type="button"
+              data-tour="see-prayers"
               onClick={openCard}
               className="group card-soft flex w-full items-start gap-4 rounded-[20px] p-5 text-left transition hover:-translate-y-0.5 hover:shadow-xl"
             >
@@ -118,6 +137,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
 
             <button
               type="button"
+              data-tour="write-prayer"
               onClick={openForm}
               className="group card-soft flex w-full items-start gap-4 rounded-[20px] p-5 text-left transition hover:-translate-y-0.5 hover:shadow-xl"
             >
@@ -137,7 +157,10 @@ export default function Landing({ verse, quote, today }: LandingProps) {
           </div>
         </section>
 
-        <section className="card-soft paper-grain mt-10 rounded-[20px] p-6 text-center sm:p-8">
+        <section
+          data-tour="donate"
+          className="card-soft paper-grain mt-10 rounded-[20px] p-6 text-center sm:p-8"
+        >
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-clay">
             <HeartIcon className="h-6 w-6" />
           </span>
@@ -174,6 +197,7 @@ export default function Landing({ verse, quote, today }: LandingProps) {
         </footer>
       </div>
 
+      <OnboardingTour enabled={modal === null} replayToken={tourKey} />
       <PrayerCardModal open={modal === "card"} onClose={close} onWrite={openForm} />
       <PrayerFormModal open={modal === "form"} onClose={close} />
       <DonateModal open={modal === "donate"} onClose={close} />

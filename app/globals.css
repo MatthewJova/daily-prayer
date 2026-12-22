@@ -216,6 +216,25 @@
   will-change: transform, opacity;
 }
 
+/* Sorotan untuk panduan pertama kali. */
+.tour-spotlight {
+  border-radius: 20px;
+  box-shadow: 0 0 0 9999px rgba(12, 7, 9, 0.65);
+  pointer-events: none;
+  transition:
+    top 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tour-card {
+  transition:
+    top 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    bottom 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .hero-glow {
   background:
     radial-gradient(circle at 12% 8%, var(--glow-one), transparent 42%),
@@ -495,6 +514,11 @@
   .deck-swap-in-left .deck-back-two,
   .deck-swap-in-right .deck-back-two {
     animation: none;
+  }
+
+  .tour-spotlight,
+  .tour-card {
+    transition: none;
   }
 
   .btn-primary:hover:not(:disabled) {
