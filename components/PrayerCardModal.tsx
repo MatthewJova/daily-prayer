@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react";
 
 import { HeartIcon, PenIcon, RefreshIcon, ShareIcon } from "@/components/Icons";
 import Modal from "@/components/Modal";
@@ -15,6 +21,8 @@ type PrayerCardModalProps = {
   onClose: () => void;
   onWrite: () => void;
 };
+
+type Direction = "left" | "right";
 
 const AMIN_KEY = "prayer-amin-counts";
 const SEEN_KEY = "daily-prayer-seen";
@@ -39,6 +47,14 @@ function writeSeen(ids: string[]): void {
   } catch {
     // Abaikan penyimpanan yang tidak tersedia.
   }
+}
+
+const OUT_MS = 200;
+const IN_MS = 280;
+const SWIPE_THRESHOLD = 48;
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function formatDateKey(value: string): string {
@@ -71,7 +87,12 @@ export default function PrayerCardModal({
 }: PrayerCardModalProps) {
   const [prayer, setPrayer] = useState<Prayer | null>(null);
   const [prayerDate, setPrayerDate] = useState("");
+  const [phase, setPhase] = useState<"idle" | "out" | "in">("idle");
+  const [direction, setDirection] = useState<Direction>("left");
+  const phaseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showSkeleton, setShowSkeleton] = useState(false);
   const [error, setError] = useState("");
   const [blessed, setBlessed] = useState(false);
   const [aminCounts, setAminCounts] = useState<Record<string, number>>({});
@@ -100,52 +121,135 @@ export default function PrayerCardModal({
     [shareUrl],
   );
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    setBlessed(false);
+  useEffect(
+    () => () => {
+      if (phaseTimer.current) clearTimeout(phaseTimer.current);
+    },
+    [],
+  );
 
-    try {
-      const seen = readSeen();
-      const params = new URLSearchParams({
-        seen: seen.join(","),
-        date: jakartaDateKey(),
-      });
-      const response = await fetch(`/api/prayers?${params.toString()}`, {
-        cache: "no-store",
-      });
-      const data = (await response.json()) as {
-        prayer?: Prayer;
-        date?: string;
-        reset?: boolean;
-        error?: string;
-      };
-
-      if (!response.ok) throw new Error(data.error ?? "Gagal memuat doa.");
-
-      const next = data.prayer ?? null;
-      setPrayer(next);
-      setPrayerDate(typeof data.date === "string" ? data.date : "");
-
-      if (next) {
-        writeSeen(
-          data.reset === true || seen.includes(next.id)
-            ? [next.id]
-            : [...seen, next.id],
-        );
+  const load = useCallback(
+    async (animate = false, nextDirection: Direction = "left") => {
+      if (phaseTimer.current) {
+        clearTimeout(phaseTimer.current);
+        phaseTimer.current = null;
       }
-    } catch (caught) {
-      setError(
-        caught instanceof Error ? caught.message : "Doa belum bisa dimuat.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+
+      setShowSkeleton(false);
+      if (animate) {
+        setDirection(nextDirection);
+        setPhase("out");
+      } else {
+        setLoading(true);
+      }
+      setError("");
+      setBlessed(false);
+
+      try {
+        const seen = readSeen();
+        const params = new URLSearchParams({
+          seen: seen.join(","),
+          date: jakartaDateKey(),
+        });
+
+        let settled = false;
+        const request: Promise<{ response: Response } | { error: unknown }> =
+          fetch(`/api/prayers?${params.toString()}`, {
+            cache: "no-store",
+          }).then(
+            (response) => {
+              settled = true;
+              return { response };
+            },
+            (error: unknown) => {
+              settled = true;
+              return { error };
+            },
+          );
+
+        if (animate) {
+          await delay(OUT_MS);
+          if (!settled) setShowSkeleton(true);
+        }
+
+        const result = await request;
+        if ("error" in result) throw result.error;
+        const response = result.response;
+
+        const data = (await response.json()) as {
+          prayer?: Prayer;
+          date?: string;
+          reset?: boolean;
+          error?: string;
+        };
+
+        if (!response.ok) throw new Error(data.error ?? "Gagal memuat doa.");
+
+        const next = data.prayer ?? null;
+        setShowSkeleton(false);
+        setPrayer(next);
+        setPrayerDate(typeof data.date === "string" ? data.date : "");
+
+        if (next) {
+          writeSeen(
+            data.reset === true || seen.includes(next.id)
+              ? [next.id]
+              : [...seen, next.id],
+          );
+        }
+
+        if (animate) {
+          if (next) {
+            setPhase("in");
+            phaseTimer.current = setTimeout(() => {
+              setPhase("idle");
+              phaseTimer.current = null;
+            }, IN_MS);
+          } else {
+            setPhase("idle");
+          }
+        }
+      } catch (caught) {
+        setShowSkeleton(false);
+        setError(
+          caught instanceof Error ? caught.message : "Doa belum bisa dimuat.",
+        );
+        if (animate) setPhase("idle");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     if (open) void load();
   }, [open, load]);
+
+  const canSwipe = !!prayer && !loading && !error && phase === "idle";
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (!canSwipe) return;
+    if ((event.target as HTMLElement).closest("button, a")) return;
+    pointerStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const clearPointer = () => {
+    pointerStart.current = null;
+  };
+
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = pointerStart.current;
+    pointerStart.current = null;
+    if (!start || !canSwipe) return;
+
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_THRESHOLD) return;
+    if (Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+
+    void load(true, dx < 0 ? "left" : "right");
+  };
 
   const bless = () => {
     if (!prayer || blessed) return;
@@ -210,7 +314,7 @@ export default function PrayerCardModal({
       </div>
 
       <div className="mt-6">
-        {loading ? (
+        {loading || showSkeleton ? (
           <div className="card-soft paper-grain rounded-[20px] p-7">
             <div className="h-4 w-28 animate-pulse rounded-full bg-subtle" />
             <div className="mt-5 space-y-3">
@@ -248,39 +352,61 @@ export default function PrayerCardModal({
             </button>
           </div>
         ) : (
-          <PrayerReadCard
-            prayer={prayer}
-            themeKey={detectPrayerTheme(prayer.prayer)}
-            blessed={blessed}
-            onBless={bless}
-            count={aminCounts[prayer.id] ?? 0}
-            meta={formatDate(prayer.createdAt)}
-            deck
-            className="card-enter"
-            actions={
-              <button
-                type="button"
-                onClick={() => void share()}
-                disabled={sharing}
-                className="btn-ghost px-4 py-2 text-xs"
-              >
-                <ShareIcon className="h-4 w-4" />
-                {sharing ? "Menyiapkan..." : "Bagikan"}
-              </button>
-            }
-          />
+          <div
+            className={`deck-stage ${
+              phase === "out"
+                ? `deck-swap-out-${direction}`
+                : phase === "in"
+                  ? `deck-swap-in-${direction}`
+                  : ""
+            }`}
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={clearPointer}
+            onPointerLeave={clearPointer}
+          >
+            <span aria-hidden="true" className="deck-back deck-back-two" />
+            <span aria-hidden="true" className="deck-back deck-back-one" />
+            <PrayerReadCard
+              prayer={prayer}
+              themeKey={detectPrayerTheme(prayer.prayer)}
+              blessed={blessed}
+              onBless={bless}
+              count={aminCounts[prayer.id] ?? 0}
+              meta={formatDate(prayer.createdAt)}
+              className="deck-face"
+              actions={
+                <button
+                  type="button"
+                  onClick={() => void share()}
+                  disabled={sharing}
+                  className="btn-ghost px-4 py-2 text-xs"
+                >
+                  <ShareIcon className="h-4 w-4" />
+                  {sharing ? "Menyiapkan..." : "Bagikan"}
+                </button>
+              }
+            />
+          </div>
         )}
       </div>
 
       {prayer && !error && (
         <button
           type="button"
-          onClick={() => void load()}
+          onClick={() => void load(true, "left")}
+          disabled={loading || phase !== "idle"}
           className="btn-ghost mt-6 w-full px-5 py-3 text-sm"
         >
           <RefreshIcon className="h-4 w-4" />
           Lihat doa lain
         </button>
+      )}
+
+      {prayer && !error && (
+        <p className="mt-3 text-center text-[11px] text-muted">
+          Geser kartu ke kiri atau kanan untuk doa lain.
+        </p>
       )}
 
       {blessed && (
