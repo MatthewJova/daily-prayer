@@ -1,7 +1,9 @@
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import createNextPWA from "@ducanh2912/next-pwa";
+import createNextPWA, {
+  runtimeCaching as defaultRuntimeCaching,
+} from "@ducanh2912/next-pwa";
 
 const withPWA = createNextPWA({
   dest: "public",
@@ -11,6 +13,14 @@ const withPWA = createNextPWA({
   reloadOnOnline: true,
   workboxOptions: {
     disableDevLogs: true,
+    runtimeCaching: [
+      {
+        urlPattern: /^\/api\/prayers(\?|$)/,
+        handler: "NetworkOnly",
+        method: "GET",
+      },
+      ...defaultRuntimeCaching,
+    ],
   },
 });
 

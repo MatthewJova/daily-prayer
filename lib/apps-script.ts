@@ -1,4 +1,4 @@
-import type { DailyQuote, Prayer, PrayerInput } from "@/lib/types";
+import type { DailyQuote, Prayer, PrayerInput, PrayerResult } from "@/lib/types";
 
 function endpoint(): string {
   return process.env.APPS_SCRIPT_URL?.trim() ?? "";
@@ -29,12 +29,16 @@ function parsePrayer(raw: unknown): Prayer | null {
   };
 }
 
-export async function fetchRandomPrayer(exclude: string): Promise<Prayer | null> {
+export async function fetchRandomPrayer(
+  seenIds: readonly string[],
+  date: string,
+): Promise<PrayerResult> {
   const url = endpoint();
-  if (!url) return null;
+  if (!url) return { prayer: null, date, reset: false };
 
   const target = new URL(url);
-  if (exclude) target.searchParams.set("exclude", exclude);
+  if (seenIds.length) target.searchParams.set("seen", seenIds.join(","));
+  if (date) target.searchParams.set("date", date);
 
   const response = await fetch(target, { cache: "no-store" });
   if (!response.ok) {
@@ -43,11 +47,17 @@ export async function fetchRandomPrayer(exclude: string): Promise<Prayer | null>
 
   const data = (await response.json()) as {
     prayer?: unknown;
+    date?: unknown;
+    reset?: unknown;
     error?: string;
   };
   if (data.error) throw new Error(data.error);
 
-  return parsePrayer(data.prayer);
+  return {
+    prayer: parsePrayer(data.prayer),
+    date: typeof data.date === "string" ? data.date : date,
+    reset: data.reset === true,
+  };
 }
 
 export async function fetchDailyQuote(date: string): Promise<DailyQuote | null> {

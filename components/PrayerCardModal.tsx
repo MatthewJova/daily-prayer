@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { HeartIcon, PenIcon, RefreshIcon, ShareIcon } from "@/components/Icons";
 import Modal from "@/components/Modal";
 import { PrayerReadCard } from "@/components/PrayerCard";
+import { jakartaDateKey } from "@/lib/daily";
 import { detectPrayerTheme } from "@/lib/prayer-theme";
 import { createPrayerCardImage } from "@/lib/share-card";
 import type { Prayer } from "@/lib/types";
@@ -16,6 +17,41 @@ type PrayerCardModalProps = {
 };
 
 const AMIN_KEY = "prayer-amin-counts";
+const SEEN_KEY = "daily-prayer-seen";
+
+function readSeen(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.sessionStorage.getItem(SEEN_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeSeen(ids: string[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(SEEN_KEY, JSON.stringify(ids));
+  } catch {
+    // Abaikan penyimpanan yang tidak tersedia.
+  }
+}
+
+function formatDateKey(value: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("id-ID", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}
 
 function formatDate(value: string): string {
   if (!value) return "";
@@ -34,6 +70,7 @@ export default function PrayerCardModal({
   onWrite,
 }: PrayerCardModalProps) {
   const [prayer, setPrayer] = useState<Prayer | null>(null);
+  const [prayerDate, setPrayerDate] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [blessed, setBlessed] = useState(false);
@@ -69,21 +106,33 @@ export default function PrayerCardModal({
     setBlessed(false);
 
     try {
-      const lastId =
-        typeof window === "undefined"
-          ? ""
-          : window.sessionStorage.getItem("daily-prayer-last") ?? "";
-      const response = await fetch(
-        `/api/prayers?exclude=${encodeURIComponent(lastId)}`,
-        { cache: "no-store" },
-      );
-      const data = (await response.json()) as { prayer?: Prayer; error?: string };
+      const seen = readSeen();
+      const params = new URLSearchParams({
+        seen: seen.join(","),
+        date: jakartaDateKey(),
+      });
+      const response = await fetch(`/api/prayers?${params.toString()}`, {
+        cache: "no-store",
+      });
+      const data = (await response.json()) as {
+        prayer?: Prayer;
+        date?: string;
+        reset?: boolean;
+        error?: string;
+      };
 
       if (!response.ok) throw new Error(data.error ?? "Gagal memuat doa.");
 
-      setPrayer(data.prayer ?? null);
-      if (data.prayer && typeof window !== "undefined") {
-        window.sessionStorage.setItem("daily-prayer-last", data.prayer.id);
+      const next = data.prayer ?? null;
+      setPrayer(next);
+      setPrayerDate(typeof data.date === "string" ? data.date : "");
+
+      if (next) {
+        writeSeen(
+          data.reset === true || seen.includes(next.id)
+            ? [next.id]
+            : [...seen, next.id],
+        );
       }
     } catch (caught) {
       setError(
@@ -148,7 +197,9 @@ export default function PrayerCardModal({
     <Modal open={open} onClose={onClose} title="Doa dari orang lain">
       <div className="pr-10">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-          Sebuah doa untuk hari ini
+          {prayerDate && formatDateKey(prayerDate)
+            ? `Doa tanggal ${formatDateKey(prayerDate)}`
+            : "Sebuah doa untuk hari ini"}
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
           Luangkan sebentar untuk mereka.

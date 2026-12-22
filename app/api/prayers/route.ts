@@ -12,13 +12,17 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   try {
-    const exclude = new URL(request.url).searchParams.get("exclude") ?? "";
-    const prayer = await fetchRandomPrayer(exclude);
+    const params = new URL(request.url).searchParams;
+    const seen = (params.get("seen") ?? "")
+      .split(",")
+      .map((id) => id.trim())
+      .filter(Boolean);
+    const date = params.get("date") ?? "";
+    const result = await fetchRandomPrayer(seen, date);
 
-    return NextResponse.json(
-      { prayer },
-      { headers: { "Cache-Control": "no-store" } },
-    );
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
     console.error("Gagal membaca doa:", error instanceof Error ? error.message : error);
     return NextResponse.json(

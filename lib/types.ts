@@ -6,6 +6,12 @@ export type Prayer = {
   createdAt: string;
 };
 
+export type PrayerResult = {
+  prayer: Prayer | null;
+  date: string;
+  reset: boolean;
+};
+
 export type Verse = {
   text: string;
   reference: string;
