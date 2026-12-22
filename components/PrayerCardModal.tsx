@@ -25,12 +25,17 @@ type PrayerCardModalProps = {
 type Direction = "left" | "right";
 
 const AMIN_KEY = "prayer-amin-counts";
-const SEEN_KEY = "daily-prayer-seen";
+const SEEN_KEY_PREFIX = "daily-prayer-seen";
+const SEEN_RETENTION_DAYS = 7;
 
-function readSeen(): string[] {
+function seenKey(date: string): string {
+  return `${SEEN_KEY_PREFIX}:${date}`;
+}
+
+function readSeen(date: string): string[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.sessionStorage.getItem(SEEN_KEY);
+    const raw = window.localStorage.getItem(seenKey(date));
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed)
       ? parsed.filter((id): id is string => typeof id === "string")
@@ -40,12 +45,27 @@ function readSeen(): string[] {
   }
 }
 
-function writeSeen(ids: string[]): void {
+function writeSeen(ids: string[], date: string): void {
   if (typeof window === "undefined") return;
   try {
-    window.sessionStorage.setItem(SEEN_KEY, JSON.stringify(ids));
+    window.localStorage.setItem(seenKey(date), JSON.stringify(ids));
+    pruneSeenKeys();
   } catch {
     // Abaikan penyimpanan yang tidak tersedia.
+  }
+}
+
+/** Buang catatan "sudah dilihat" yang sudah terlalu lama. */
+function pruneSeenKeys(): void {
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - SEEN_RETENTION_DAYS);
+  const cutoffKey = seenKey(jakartaDateKey(cutoff));
+
+  for (let i = window.localStorage.length - 1; i >= 0; i -= 1) {
+    const key = window.localStorage.key(i);
+    if (key?.startsWith(`${SEEN_KEY_PREFIX}:`) && key < cutoffKey) {
+      window.localStorage.removeItem(key);
+    }
   }
 }
 
@@ -146,10 +166,11 @@ export default function PrayerCardModal({
       setBlessed(false);
 
       try {
-        const seen = readSeen();
+        const dateKey = jakartaDateKey();
+        const seen = readSeen(dateKey);
         const params = new URLSearchParams({
           seen: seen.join(","),
-          date: jakartaDateKey(),
+          date: dateKey,
         });
 
         let settled = false;
@@ -195,6 +216,7 @@ export default function PrayerCardModal({
             data.reset === true || seen.includes(next.id)
               ? [next.id]
               : [...seen, next.id],
+            dateKey,
           );
         }
 
