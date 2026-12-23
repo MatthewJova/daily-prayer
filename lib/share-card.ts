@@ -1,7 +1,7 @@
 import type { Prayer } from "@/lib/types";
 
 const WIDTH = 1080;
-const HEIGHT = 1350;
+const HEIGHT = 1920;
 
 function token(name: string, fallback: string): string {
   if (typeof window === "undefined") return fallback;
@@ -86,8 +86,6 @@ export function createPrayerCardImage(prayer: Prayer): Promise<Blob> {
   const primaryColor = token("--text-primary", "#2b1b1e");
   const mutedColor = token("--text-muted", "#6e5559");
   const accentColor = token("--accent-primary", "#6b1d2f");
-  const accentSolid = token("--accent-solid", "#6b1d2f");
-  const onAccent = token("--on-accent", "#f8f4f2");
   const secondaryColor = token("--accent-border", "#8c3246");
   const shadowColor = token("--shadow-glass", "rgba(43, 27, 30, 0.18)");
   const glowOne = token("--glow-one", "rgba(107, 29, 47, 0.07)");
@@ -104,20 +102,20 @@ export function createPrayerCardImage(prayer: Prayer): Promise<Blob> {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
   };
-  glow(130, 110, 620, glowOne);
-  glow(950, 240, 560, glowTwo);
-  glow(540, 1180, 620, glowThree);
+  glow(130, 180, 680, glowOne);
+  glow(950, 360, 620, glowTwo);
+  glow(540, 1700, 700, glowThree);
 
   // Kartu kertas hangat dengan shadow lembut.
   ctx.save();
   ctx.shadowColor = shadowColor;
   ctx.shadowBlur = 60;
   ctx.shadowOffsetY = 24;
-  roundRect(ctx, 64, 96, 952, 1098, 44);
+  roundRect(ctx, 64, 220, 952, 1420, 44);
   ctx.fillStyle = cardColor;
   ctx.fill();
   ctx.restore();
-  roundRect(ctx, 64, 96, 952, 1098, 44);
+  roundRect(ctx, 64, 220, 952, 1420, 44);
   ctx.strokeStyle = lineColor;
   ctx.lineWidth = 2;
   ctx.stroke();
@@ -125,49 +123,40 @@ export function createPrayerCardImage(prayer: Prayer): Promise<Blob> {
   const left = 136;
   const right = 944;
 
-  // Brand.
-  roundRect(ctx, left, 150, 56, 56, 18);
-  ctx.fillStyle = accentSolid;
-  ctx.fill();
-  ctx.strokeStyle = onAccent;
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(left + 28, 164);
-  ctx.lineTo(left + 28, 192);
-  ctx.moveTo(left + 17, 178);
-  ctx.lineTo(left + 39, 178);
-  ctx.stroke();
-
+  // Brand: wordmark serif selaras dengan identitas logo.
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = primaryColor;
-  ctx.font = '600 34px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.fillText("Your Prayer", left + 74, 177);
-  ctx.fillStyle = mutedColor;
-  ctx.font = '22px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.fillText("tempat berdoa bersama", left + 74, 203);
+  ctx.fillStyle = accentColor;
+  ctx.font = '600 68px Georgia, "Times New Roman", serif';
+  ctx.fillText("Your Prayer", left, 340);
+  ctx.beginPath();
+  ctx.moveTo(left, 378);
+  ctx.lineTo(left + 80, 378);
+  ctx.strokeStyle = accentColor;
+  ctx.lineWidth = 3;
+  ctx.stroke();
 
   // Eyebrow.
   ctx.fillStyle = accentColor;
-  ctx.font = '600 22px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.fillText("SEBUAH DOA UNTUK HARI INI", left, 292);
+  ctx.font = '600 24px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+  ctx.fillText("A REMINDER FOR TODAY", left, 442);
 
   // Tanda kutip.
   ctx.save();
-  ctx.globalAlpha = 0.45;
+  ctx.globalAlpha = 0.35;
   ctx.fillStyle = accentColor;
-  ctx.font = '120px Georgia, "Times New Roman", serif';
-  ctx.fillText("“", left - 8, 410);
+  ctx.font = '132px Georgia, "Times New Roman", serif';
+  ctx.fillText("“", left - 8, 580);
   ctx.restore();
 
   // Isi doa: ukuran menyesuaikan agar tetap masuk.
-  const areaTop = 442;
-  const areaHeight = 558;
+  const areaTop = 630;
+  const areaHeight = 680;
   const maxWidth = right - left;
-  let fontSize = 46;
+  let fontSize = 60;
   let lines: string[] = [];
   let lineHeight = fontSize * 1.55;
 
-  while (fontSize >= 30) {
+  while (fontSize >= 38) {
     ctx.font = `${fontSize}px Georgia, "Times New Roman", serif`;
     lines = wrapText(ctx, prayer.prayer, maxWidth);
     lineHeight = fontSize * 1.55;
@@ -190,36 +179,36 @@ export function createPrayerCardImage(prayer: Prayer): Promise<Blob> {
 
   // Pemisah.
   ctx.beginPath();
-  ctx.moveTo(left, 1042);
-  ctx.lineTo(right, 1042);
+  ctx.moveTo(left, 1400);
+  ctx.lineTo(right, 1400);
   ctx.strokeStyle = lineColor;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 3;
   ctx.stroke();
 
   // Nama dalam pill + tanggal.
-  ctx.font = '600 26px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+  ctx.font = '600 28px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
   const name = prayer.name || "Anonymous";
-  const pillWidth = ctx.measureText(name).width + 76;
-  roundRect(ctx, left, 1076, pillWidth, 54, 27);
+  const pillWidth = ctx.measureText(name).width + 84;
+  roundRect(ctx, left, 1436, pillWidth, 58, 29);
   ctx.fillStyle = subtleColor;
   ctx.fill();
   ctx.fillStyle = secondaryColor;
-  ctx.fillText(name, left + 38, 1111);
+  ctx.fillText(name, left + 42, 1474);
 
   const date = formatDate(prayer.createdAt);
   if (date) {
     ctx.fillStyle = mutedColor;
-    ctx.font = '22px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+    ctx.font = '24px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
     ctx.textAlign = "right";
-    ctx.fillText(date, right, 1111);
+    ctx.fillText(date, right, 1474);
     ctx.textAlign = "left";
   }
 
-  // Footer di bawah kartu.
-  ctx.fillStyle = mutedColor;
-  ctx.font = '24px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+  // Tagline di dalam kartu agar utuh saat dibagikan ke Reels/Story.
+  ctx.fillStyle = accentColor;
+  ctx.font = '600 28px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
   ctx.textAlign = "center";
-  ctx.fillText("Satu doa kecil, beban jadi lebih ringan.", WIDTH / 2, 1288);
+  ctx.fillText("You Are Not Alone, You Are Heard Here.", WIDTH / 2, 1580);
   ctx.textAlign = "left";
 
   return new Promise<Blob>((resolve, reject) => {

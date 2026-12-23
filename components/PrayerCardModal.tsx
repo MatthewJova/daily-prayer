@@ -452,7 +452,7 @@ export default function PrayerCardModal({
             className="mx-auto max-h-80 rounded-xl border border-line"
           />
           <p className="mt-3 text-xs leading-relaxed text-muted">
-            Simpan gambar ini, lalu bagikan ke Instagram Story atau WhatsApp.
+            Simpan gambar ini, lalu bagikan ke Instagram Reels, Story, atau WhatsApp.
           </p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <a
