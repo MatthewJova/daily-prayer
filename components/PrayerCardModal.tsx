@@ -81,7 +81,7 @@ function formatDateKey(value: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";
   const date = new Date(`${value}T00:00:00Z`);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("id-ID", {
+  return new Intl.DateTimeFormat("en-GB", {
     timeZone: "UTC",
     day: "numeric",
     month: "long",
@@ -93,7 +93,7 @@ function formatDate(value: string): string {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("id-ID", {
+  return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -324,7 +324,7 @@ export default function PrayerCardModal({
       <div className="pr-10">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
           {prayerDate && formatDateKey(prayerDate)
-            ? `Doa tanggal ${formatDateKey(prayerDate)}`
+            ? `Prayer from ${formatDateKey(prayerDate)}`
             : "Sebuah doa untuk hari ini"}
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
